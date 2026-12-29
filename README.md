@@ -4,6 +4,7 @@
 [![Verification](https://img.shields.io/badge/Frama--C%2FWP-v%C3%A9rification%20partielle-orange)](#4-v%C3%A9rification-formelle-et-ex%C3%A9cution)
 [![Code](https://img.shields.io/badge/code-MIT-blue)](#6-licences)
 [![Manuscrit](https://img.shields.io/badge/manuscrit-CC%20BY%204.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25768956.svg)](https://doi.org/10.5281/zenodo.25768956)
 
 * **Auteur :** Mohamed Nour Kayad
 * **Affiliation :** Recherche indépendante, République de Djibouti
@@ -95,6 +96,7 @@ make all        # chaîne complète + ENV.txt + SHA256SUMS.txt
   title  = {Non-St{\oe}chiom{\'e}trie Cosmologique Baryons / Trous Noirs, Limites d'{\'E}quilibre Magn{\'e}tohydrodynamiques et Gel par Point Exceptionnel sous Contrainte de R{\'e}alisabilit{\'e} Physique},
   year   = {2026},
   month  = dec,
+  doi    = {10.5281/zenodo.25768956},
   note   = {ORCID: 0009-0002-1443-7599. Cadre SCCI-2026 (noyau C99 annot{\'e} ACSL, v{\'e}rification partielle)}
 }
 ~~~~
