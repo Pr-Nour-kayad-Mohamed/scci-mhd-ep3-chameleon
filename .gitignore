@@ -1,0 +1,6 @@
+test_harness
+*.aux
+*.out
+*.toc
+main.log
+__pycache__/
