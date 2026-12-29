@@ -1,41 +1,138 @@
-\documentclass[11pt]{article}
+\documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{microtype}
+\sloppy
 \usepackage[french]{babel}
-\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
-\usepackage[hidelinks]{hyperref}
-
-\title{Non-St{\oe}chiom{\'e}trie Cosmologique Baryons / Trous Noirs, \'Equilibre MHD Satur\'e et Audit Cam\'el\'eon (EP3 / SCCI-2026)}
-\author{Mohamed Nour Kayad\\ Recherche ind\'ependante, R\'epublique de Djibouti\\ ORCID : 0009-0002-1443-7599}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,float}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\newcommand{\TODO}[1]{\textcolor{red}{[\`A COMPL\'ETER : #1]}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newtheorem{proposition}{Proposition}
+\title{Non-St\oe{}chiom\'etrie Cosmologique Baryons / Trous Noirs, \'Equilibre MHD Satur\'e et Audit Cam\'el\'eon (EP3 / SCCI-2026)}
+\author{Mohamed Nour Kayad\\\small Recherche ind\'ependante, R\'epublique de Djibouti\\\small ORCID : \href{https://orcid.org/0009-0002-1443-7599}{0009-0002-1443-7599}}
 \date{D\'ecembre 2026}
-
 \begin{document}
 \maketitle
-
 \begin{abstract}
-Squelette du manuscrit : \`a remplacer par le texte complet. Le noyau C99 annot\'e ACSL associ\'e est soumis \`a une v\'erification partielle sous Frama-C / WP ; aucun r\'esultat de preuve n'est annonc\'e ici.
+Nous examinons la non-st\oe{}chiom\'etrie entre la densit\'e baryonique $\Omega_b$ et la densit\'e totale des trous noirs $\Omega_{\mathrm{BH}}$, sans distinction d'origine, sous contrainte de R\'ealisabilit\'e Physique (PRA). Le manuscrit s\'epare trois niveaux : (i) des r\'esultats analytiques d\'eriv\'es (couplage magn\'etique local, diagonalisation d'une fonction de Lyapunov, coalescence modale EP2/EP3) ; (ii) des hypoth\`eses de fermeture en champ moyen et une extension conforme de type cam\'el\'eon ; (iii) une approximation rationnelle de travail impl\'ement\'ee dans un noyau C99 annot\'e ACSL. Le noyau est soumis \`a une v\'erification partielle sous Frama-C / WP ; aucun r\'esultat de preuve n'est annonc\'e ici. Les tests dynamiques du noyau passent et la s\'eparation spectrale d'un mod\`ele $3\times3$ \`a l'EP3 suit une pente log-log de $0{,}333$, conforme \`a la loi en $\varepsilon^{1/3}$.
 \end{abstract}
 
-\section{R\'esultats analytiques d\'eriv\'es}
-\`A compl\'eter.
+\section{Introduction}
+Le cadre SCCI-2026 impose une discipline de tra\c{c}abilit\'e : chaque affirmation est class\'ee comme r\'esultat analytique d\'eriv\'e, hypoth\`ese de fermeture ou approximation num\'erique. Ce travail applique cette discipline \`a la comparaison entre le contenu baryonique de l'Univers et la population de trous noirs, avec trois ingr\'edients : un \'equilibre MHD satur\'e d\'ecrit par un couplage $\alpha_{\mathrm{MHD}}(\beta_{\mathrm{crit}})$, un point exceptionnel d'ordre 3 (EP3) comme m\'ecanisme de gel spectral, et un couplage cam\'el\'eon conforme.
 
-\section{Hypoth\`eses de fermeture en champ moyen}
-\`A compl\'eter.
+Il prolonge des travaux de l'auteur sur les points exceptionnels d'ordre 2 et 3 \cite{ep2,ep3,ep3b}, sur la dynamique des trous noirs dans le cadre SCCI-2026 \cite{bh}, sur l'extension conforme de l'espace des phases cosmologique \cite{conf} et sur la v\'erification formelle avec Frama-C/WP \cite{framac}. Le mat\'eriel num\'erique est disponible dans le d\'ep\^ot associ\'e \cite{repo}.
 
-\section{Approximation rationnelle de travail}
-Le facteur $\Omega^{-7/3}$ est remplac\'e par $\tfrac12(\Omega^{-2}+\Omega^{-3})$ sur $\Omega\in[0{,}1,\,10]$ ; il s'agit d'une approximation de travail, non d'un encadrement strict (voir figure~\ref{fig:phase}b).
+\paragraph{Statut des affirmations.} Les passages marqu\'es en rouge sont des \'el\'ements non encore r\'edig\'es ; ils ne sont pas d\'eduits du code.
 
-\begin{figure}[h]
+\section{R\'esultats analytiques d\'eriv\'es}\label{sec:analytique}
+\subsection{Couplage magn\'etique local}
+La composante $r\phi$ du tenseur de Maxwell, $T^{r\phi}_{\mathrm{Max}}$, fournit la contrainte de cisaillement magn\'etique. Rapport\'ee \`a la pression de r\'ef\'erence, elle d\'efinit $\alpha_{\mathrm{MHD}}=\alpha_{\mathrm{MHD}}(\beta_{\mathrm{crit}})$.
+\TODO{forme explicite de $\alpha_{\mathrm{MHD}}(\beta_{\mathrm{crit}})$ et normalisation de $T^{r\phi}_{\mathrm{Max}}$}
+
+\subsection{Fonction de Lyapunov et poids canonique}
+La stabilit\'e de l'\'equilibre est traduite par $\dot V<0$ pour une fonction de Lyapunov $V$. Sa diagonalisation utilise le poids canonique
+\[
+w_\beta=\frac{\kappa_{s\beta}}{k_B^{2}\,\kappa_{\beta s}},
+\]
+o\`u $\kappa_{s\beta}$ et $\kappa_{\beta s}$ sont les coefficients de couplage crois\'es entre $s$ et $\beta$, et $k_B$ la constante de Boltzmann.
+\TODO{d\'efinition des variables $s,\beta$ et d\'emonstration de la diagonalisation}
+
+\subsection{Coalescence modale dans le plan trace--d\'eterminant}
+Pour un jacobien $2\times2$ $\mathbf J$,
+\[
+\lambda_\pm=\tfrac12\Bigl(\Tr\mathbf J\pm\sqrt{(\Tr\mathbf J)^2-4\det\mathbf J}\Bigr).
+\]
+\begin{proposition}[EP2 et stabilit\'e]
+Les deux modes co\"incident (EP2) si et seulement si $(\Tr\mathbf J)^2=4\det\mathbf J$. L'\'equilibre est lin\'eairement stable si $\Tr\mathbf J<0$ et $\det\mathbf J>0$ ; la droite $\Tr\mathbf J=0$ s\'epare les r\'egimes stable et instable.
+\end{proposition}
+Ces fronti\`eres sont trac\'ees exactement dans la figure~\ref{fig:phase}(a).
+
+\subsection{S\'eparation spectrale \`a l'EP3}
+Pour une matrice $3\times3$ \`a racine triple et bloc de Jordan de taille 3, une perturbation de norme $\varepsilon$ l\`eve la d\'eg\'en\'erescence selon $\Delta\lambda\sim C\,\varepsilon^{1/3}$ ; la pente log-log vaut donc $1/3$.
+\TODO{matrice $\mathbf J$ du mod\`ele et condition EP3 en fonction des param\`etres physiques}
+
+\section{Hypoth\`eses de fermeture en champ moyen}\label{sec:fermeture}
+Les relations suivantes sont des postulats de fermeture, non des r\'esultats d\'eriv\'es.
+\begin{enumerate}
+\item L'\'echelle dynamique d'effondrement est identifi\'ee au temps de Hubble $H(z)^{-1}$.
+\item Le facteur de remplissage volumique est absorb\'e dans le param\`etre libre $\epsilon_{\mathrm{geom}}$.
+\item $\nu_{\mathrm{coll}}$ est un taux effectif d'isotropisation cin\'etique lorsque le libre parcours moyen d\'epasse l'\'echelle du syst\`eme, $\lambda_{\mathrm{mfp}}>L$.
+\item Le taux d'accr\'etion local est transpos\'e au bilan cosmologique avec $\nu_{\mathrm{coll}}\propto\rho_b\propto(1+z)^{3}$.
+\end{enumerate}
+\TODO{\'equation de bilan reliant $\Omega_b$ et $\Omega_{\mathrm{BH}}$ ; d\'efinition quantitative de la non-st\oe{}chiom\'etrie}
+
+\section{Couplage cam\'el\'eon conforme}
+Le couplage est introduit par $\tilde g_{\mu\nu}=\Omega^{2}(\Phi)\,g_{\mu\nu}$, o\`u $\Phi$ est le champ scalaire. Dans le noyau, $\Omega\in[0{,}1;\,10]$ et le facteur conforme intervient par $\Omega^{-7/3}$.
+\TODO{origine de l'exposant $-7/3$ et lien avec l'EP3}
+
+\subsection{Diagnostic de courbure de Fisher--Rao}
+Le diagnostic g\'eom\'etrique est la courbure scalaire de Ricci de la m\'etrique de Fisher--Rao, normalis\'ee en $Z_R(t)$, avec le seuil $Z_R(t)<-3{,}5$. Le script \texttt{audit\_ep3\_ricci.py} n'impl\'emente qu'un \emph{proxy} de $Z_R$.
+\TODO{d\'efinition de $Z_R$ et diagnostic complet de Fisher--Rao}
+
+\section{Approximation rationnelle de travail}\label{sec:rationnelle}
+Le facteur $\Omega^{-7/3}$ est remplac\'e par $\tfrac12(\Omega^{-2}+\Omega^{-3})$ sur $\Omega\in[0{,}1,\,10]$ pour \'eviter l'appel \`a \texttt{pow()} dans les solveurs SMT ; il s'agit d'une approximation de travail, non d'un encadrement strict (figure~\ref{fig:phase}b). Le rapport \`a la valeur exacte est
+\[
+r(\Omega)=\tfrac12\bigl(\Omega^{1/3}+\Omega^{-2/3}\bigr),
+\]
+\'egal \`a $1$ en $\Omega=1$, minimal en $\Omega=2$ ($r\simeq0{,}945$).
+\begin{table}[H]
+\centering
+\begin{tabular}{rr}
+\toprule
+$\Omega$ & erreur relative $r-1$ \\
+\midrule
+$0{,}1$ & $+155\ \%$ \\
+$1$ & $0\ \%$ \\
+$2$ & $-5{,}5\ \%$ \\
+$10$ & $+18{,}5\ \%$ \\
+\bottomrule
+\end{tabular}
+\caption{Erreur relative de l'approximation rationnelle (calcul analytique).}
+\end{table}
+L'approximation n'est ni une majoration ni une minoration uniforme.
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{phase_diagram_and_sensitivity.pdf}
-\caption{(a) Fronti\`eres spectrales et trajectoire illustrative ; (b) erreur relative de l'approximation rationnelle.}
+\caption{(a) Fronti\`eres spectrales et trajectoire illustrative ; (b) erreur relative de l'approximation rationnelle. Les fronti\`eres $\Tr\mathbf J=0$ et EP2 sont exactes ; la trajectoire cosmologique est une param\'etrisation qualitative.}
 \label{fig:phase}
 \end{figure}
 
-\begin{figure}[h]
+\section{Noyau C99 et v\'erification}
+Le noyau est \'ecrit en C99 sans \texttt{stdio} ni \texttt{pow} et expose \texttt{scci\_conf\_factor}, \texttt{scci\_audit\_mhd\_chameleon\_step} et \texttt{scci\_audit\_mhd\_batch}. Il retourne \texttt{SCCI\_OK} (0), \texttt{SCCI\_ABSTAIN\_INPUT} (1) pour une entr\'ee non finie ou hors domaine, ou \texttt{SCCI\_ABSTAIN\_SUPER} (2) lorsque $v_A^{2}=B^{2}/(\mu_0\rho_b)\ge c^{2}$. Apr\`es abstention, la sortie est mise \`a z\'ero.
+
+Le harnais \texttt{test\_harness.c} compile avec \texttt{gcc -std=c99 -Wall -Wextra -Werror -O2} et passe tous ses contr\^oles (0 \'echec) : cas nominal, entr\'ees NaN ou infinies, $\rho_b$ nul ou n\'egatif, $\Omega$ hors domaine, cas sur-Alfv\'enien, lot vide et lot mixte.
+
+La v\'erification formelle utilise Frama-C 33.0, Why3 1.8.2, Alt-Ergo 2.6.2 et Z3 4.8.12 (mod\`ele \texttt{Typed+float}). Elle est \emph{partielle} : les buts \texttt{Unknown} ou \texttt{Timeout} sont horodat\'es dans \texttt{framac\_wp\_audit.log} et jamais compt\'es comme prouv\'es. Aucun chiffre de preuve n'est rapport\'e avant ex\'ecution de \texttt{make wp}.
+\TODO{ins\'erer le bilan WP apr\`es ex\'ecution}
+
+\section{Audit EP3 et indicateur proxy}
+Le script \texttt{audit\_ep3\_ricci.py} simule un syst\`eme stochastique $3\times3$ pr\`es de l'EP3. La pente log-log de la s\'eparation spectrale est $0{,}333$, conforme \`a $1/3$ (figure~\ref{fig:ep3}). Ce r\'esultat confirme la loi en $\varepsilon^{1/3}$ sur le mod\`ele simul\'e ; il ne valide pas la fermeture cosmologique.
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{audit_ep3_ricci_chameleon.pdf}
 \caption{S\'eparation spectrale EP3 et indicateur proxy.}
+\label{fig:ep3}
 \end{figure}
 
+\section{Limites}
+\begin{itemize}
+\item La trajectoire de la figure~\ref{fig:phase}(a) est illustrative.
+\item L'approximation rationnelle atteint $+155\ \%$ d'erreur en $\Omega=0{,}1$.
+\item Les fermetures de la section~\ref{sec:fermeture} ne sont pas d\'eriv\'ees ni confront\'ees aux observations.
+\item $Z_R(t)$ est un proxy ; la v\'erification formelle est partielle.
+\end{itemize}
+
+\section*{Disponibilit\'e}
+Code : licence MIT. Manuscrit et figures : licence CC BY 4.0.
+
+\begin{thebibliography}{9}
+\bibitem{ep2} M. N. Kayad, \emph{Bifurcation topologique, basculement de la courbure de Fisher--Rao et invariant d'Atiyah--Patodi--Singer au voisinage d'un point exceptionnel EP2}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.22805302}{doi:10.5281/zenodo.22805302}.
+\bibitem{ep3} M. N. Kayad, \emph{Topology of Third-Order Exceptional Points (EP3) and Hybrid Storage in Quantum Superabsorption Batterie}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.22159662}{doi:10.5281/zenodo.22159662}.
+\bibitem{ep3b} M. N. Kayad, \emph{Topological and Spectral Study of a Non-Hermitian System at a Third-Order Exceptional Point}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.22119411}{doi:10.5281/zenodo.22119411}.
+\bibitem{bh} M. N. Kayad, \emph{Dynamique des Trous Noirs dans le Cadre SCCI-2026}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.21404184}{doi:10.5281/zenodo.21404184}.
+\bibitem{conf} M. N. Kayad, \emph{Extension conforme et topologie de l'espace des phases cosmologique}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.20405586}{doi:10.5281/zenodo.20405586}.
+\bibitem{framac} M. N. Kayad, \emph{V\'erification formelle des fonctions de contr\^ole de vol avec Frama-C-WP}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.20389133}{doi:10.5281/zenodo.20389133}.
+\bibitem{repo} M. N. Kayad, d\'ep\^ot \texttt{scci-mhd-ep3-chameleon}, \url{https://github.com/Pr-Nour-kayad-Mohamed/scci-mhd-ep3-chameleon}.
+\end{thebibliography}
 \end{document}

@@ -4,3 +4,7 @@ test_harness
 *.toc
 main.log
 __pycache__/
+main.aux
+main.log
+main.out
+main.pdf
