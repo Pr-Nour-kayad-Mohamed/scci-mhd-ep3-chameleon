@@ -12,6 +12,7 @@
 \title{Non-St\oe{}chiom\'etrie Cosmologique Baryons / Trous Noirs, \'Equilibre MHD Satur\'e et Audit Cam\'el\'eon (EP3 / SCCI-2026)}
 \author{Mohamed Nour Kayad\\\small Recherche ind\'ependante, R\'epublique de Djibouti\\\small ORCID : \href{https://orcid.org/0009-0002-1443-7599}{0009-0002-1443-7599}}
 \date{D\'ecembre 2026}
+\newcommand{\RENS}[1]{\textcolor{red}{\textbf{[à renseigner : #1]}}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -28,7 +29,17 @@ Il prolonge des travaux de l'auteur sur les points exceptionnels d'ordre 2 et 3 
 \section{R\'esultats analytiques d\'eriv\'es}\label{sec:analytique}
 \subsection{Couplage magn\'etique local}
 La composante $r\phi$ du tenseur de Maxwell, $T^{r\phi}_{\mathrm{Max}}$, fournit la contrainte de cisaillement magn\'etique. Rapport\'ee \`a la pression de r\'ef\'erence, elle d\'efinit $\alpha_{\mathrm{MHD}}=\alpha_{\mathrm{MHD}}(\beta_{\mathrm{crit}})$.
-\TODO{forme explicite de $\alpha_{\mathrm{MHD}}(\beta_{\mathrm{crit}})$ et normalisation de $T^{r\phi}_{\mathrm{Max}}$}
+\paragraph{1. Fermeture MHD.}
+Le couplage local est défini par le rapport de la composante $(r,\phi)$ du tenseur de Maxwell à la pression de référence :
+\begin{equation}
+  \alpha_{\mathrm{MHD}} \equiv \frac{\langle T^{r\phi}_{\mathrm{Max}}\rangle}{P_{\mathrm{ref}}},
+  \qquad T^{r\phi}_{\mathrm{Max}} = \frac{B_r B_\phi}{4\pi},
+\end{equation}
+avec $\beta \equiv P_{\mathrm{gaz}}/P_{\mathrm{mag}}$ et $\beta_{\mathrm{crit}}$ la valeur au-delà de laquelle s'applique \RENS{critère de saturation}. La forme explicite retenue est
+\begin{equation}
+  \alpha_{\mathrm{MHD}}(\beta_{\mathrm{crit}}) = \text{\RENS{expression}}.
+\end{equation}
+Termes dérivés : \RENS{termes}. Termes postulés ou calibrés : \RENS{termes, valeurs, sources}. Domaine d'application : \RENS{plage de beta, régime}.
 
 \subsection{Fonction de Lyapunov et poids canonique}
 La stabilit\'e de l'\'equilibre est traduite par $\dot V<0$ pour une fonction de Lyapunov $V$. Sa diagonalisation utilise le poids canonique
@@ -50,7 +61,12 @@ Ces fronti\`eres sont trac\'ees exactement dans la figure~\ref{fig:phase}(a).
 
 \subsection{S\'eparation spectrale \`a l'EP3}
 Pour une matrice $3\times3$ \`a racine triple et bloc de Jordan de taille 3, une perturbation de norme $\varepsilon$ l\`eve la d\'eg\'en\'erescence selon $\Delta\lambda\sim C\,\varepsilon^{1/3}$ ; la pente log-log vaut donc $1/3$.
-\TODO{matrice $\mathbf J$ du mod\`ele et condition EP3 en fonction des param\`etres physiques}
+\paragraph{2. Matrice EP3 de l'audit (reproductibilité uniquement).}
+Le polynôme caractéristique $P(\lambda)=\lambda^3+i(\kappa+\gamma_{\mathrm{leak}})\lambda^2-\kappa\gamma_{\mathrm{leak}}\lambda-g_1g_2\varepsilon(\theta)$, avec sa loi de Puiseux en $\varepsilon^{1/3}$, provient d'un autre manuscrit de l'auteur. Sa correspondance avec le code reste à vérifier. L'audit utilise la matrice $3\times 3$ suivante :
+\begin{equation}
+  J(\varepsilon) = \text{\RENS{matrice du code}}.
+\end{equation}
+Paramètres fixés : \RENS{valeurs}. À $\varepsilon=0$, la nilpotence d'ordre~3 (bloc de Jordan unique) reste à vérifier : \RENS{vérification}. La pente log-log de $0{,}333$ est ajustée sur \RENS{plage de epsilon} ; elle atteste la loi $\Delta\lambda\propto\varepsilon^{1/3}$ pour ce modèle simulé uniquement, sans valider les fermetures cosmologiques.
 
 \section{Hypoth\`eses de fermeture en champ moyen}\label{sec:fermeture}
 Les relations suivantes sont des postulats de fermeture, non des r\'esultats d\'eriv\'es.
@@ -60,15 +76,28 @@ Les relations suivantes sont des postulats de fermeture, non des r\'esultats d\'
 \item $\nu_{\mathrm{coll}}$ est un taux effectif d'isotropisation cin\'etique lorsque le libre parcours moyen d\'epasse l'\'echelle du syst\`eme, $\lambda_{\mathrm{mfp}}>L$.
 \item Le taux d'accr\'etion local est transpos\'e au bilan cosmologique avec $\nu_{\mathrm{coll}}\propto\rho_b\propto(1+z)^{3}$.
 \end{enumerate}
-\TODO{\'equation de bilan reliant $\Omega_b$ et $\Omega_{\mathrm{BH}}$ ; d\'efinition quantitative de la non-st\oe{}chiom\'etrie}
+\paragraph{5. Bilan $\Omega_b/\Omega_{\mathrm{BH}}$.}
+Avec $N=\ln a$ et la structure générale
+\begin{align}
+  \frac{d\Omega_b}{dN} &= -3\,\Omega_b + S_b - T_{b\to\mathrm{BH}}, \\
+  \frac{d\Omega_{\mathrm{BH}}}{dN} &= -3\,\Omega_{\mathrm{BH}} + S_{\mathrm{BH}} + T_{b\to\mathrm{BH}},
+\end{align}
+le rapport $r=\Omega_b/\Omega_{\mathrm{BH}}$ vérifie
+\begin{equation}
+  \frac{d\ln r}{dN} = \frac{S_b - T_{b\to\mathrm{BH}}}{\Omega_b}
+                    - \frac{S_{\mathrm{BH}} + T_{b\to\mathrm{BH}}}{\Omega_{\mathrm{BH}}}.
+\end{equation}
+Fermeture : $T_{b\to\mathrm{BH}}=\text{\RENS{expression de transfert}}$ ; sources : \RENS{termes sources des baryons et des trous noirs}. La trajectoire de la figure est illustrative et non confrontée aux observations.
 
 \section{Couplage cam\'el\'eon conforme}
 Le couplage est introduit par $\tilde g_{\mu\nu}=\Omega^{2}(\Phi)\,g_{\mu\nu}$, o\`u $\Phi$ est le champ scalaire. Dans le noyau, $\Omega\in[0{,}1;\,10]$ et le facteur conforme intervient par $\Omega^{-7/3}$.
-\TODO{origine de l'exposant $-7/3$ et lien avec l'EP3}
+\paragraph{3. Exposant $-7/3$ et approximation rationnelle.}
+Le facteur $\Omega^{-7/3}$ est soit issu d'une dérivation explicite (\RENS{étapes}), soit un choix de modélisation non dérivé ici. Le noyau C99 le remplace par $\tfrac12(\Omega^{-2}+\Omega^{-3})$ sur $[0{,}1\,;\,10]$. C'est une approximation de travail, non un encadrement strict : l'erreur relative vaut $+155\,\%$ en $\Omega=0{,}1$, $-5{,}5\,\%$ en $\Omega=2$ et $+18{,}5\,\%$ en $\Omega=10$.
 
 \subsection{Diagnostic de courbure de Fisher--Rao}
 Le diagnostic g\'eom\'etrique est la courbure scalaire de Ricci de la m\'etrique de Fisher--Rao, normalis\'ee en $Z_R(t)$, avec le seuil $Z_R(t)<-3{,}5$. Le script \texttt{audit\_ep3\_ricci.py} n'impl\'emente qu'un \emph{proxy} de $Z_R$.
-\TODO{d\'efinition de $Z_R$ et diagnostic complet de Fisher--Rao}
+\paragraph{4. Diagnostic $Z_R(t)$ et proxy d'audit.}
+Soit $g_{ij}(\theta)=\int p(x|\theta)\,\partial_i\ln p\,\partial_j\ln p\,dx$ la métrique de Fisher--Rao de la famille $p(x|\theta)$, avec $\theta=\text{\RENS{paramètres}}$. On définit $Z_R(t)\equiv\text{\RENS{normalisation du scalaire de Ricci par la référence}}$. Le proxy implémenté est $\widehat{Z}_R(t)=\text{\RENS{formule du script}}$. Le seuil $Z_R<-3{,}5$ s'applique à \RENS{quantité visée} ; statut : \RENS{proposé ou calibré}.
 
 \section{Approximation rationnelle de travail}\label{sec:rationnelle}
 Le facteur $\Omega^{-7/3}$ est remplac\'e par $\tfrac12(\Omega^{-2}+\Omega^{-3})$ sur $\Omega\in[0{,}1,\,10]$ pour \'eviter l'appel \`a \texttt{pow()} dans les solveurs SMT ; il s'agit d'une approximation de travail, non d'un encadrement strict (figure~\ref{fig:phase}b). Le rapport \`a la valeur exacte est
