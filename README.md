@@ -5,6 +5,7 @@
 [![Code](https://img.shields.io/badge/code-MIT-blue)](#6-licences)
 [![Manuscrit](https://img.shields.io/badge/manuscrit-CC%20BY%204.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25768956.svg)](https://doi.org/10.5281/zenodo.25768956)
+[![DOI v0.3.0](https://zenodo.org/badge/DOI/10.5281/zenodo.25797871.svg)](https://doi.org/10.5281/zenodo.25797871)
 
 * **Auteur :** Mohamed Nour Kayad
 * **Affiliation :** Ministère de l'Éducation nationale et de la Formation professionnelle (MENFOP), République de Djibouti
@@ -65,6 +66,7 @@ Conformément aux règles de traçabilité du cadre **SCCI-2026**, ce dépôt di
   * Dans le panneau `(a)` de `phase_diagram_and_sensitivity.pdf`, les frontières spectrales ($\mathrm{Tr}(\mathbf{J})=0$ et ligne $\text{EP2}$) sont exactes, tandis que la trajectoire cosmologique est une paramétrisation qualitative illustrative de la dilution de $\rho_b(z)$.
 * **Comptabilité des preuves formelles :**
   * Aucun chiffre de preuve n'est rapporté avant exécution effective du `Makefile` sur ce noyau. Les buts `Unknown` ou `Timeout` (`-wp-model "Typed+float"`) sont horodatés et conservés dans `framac_wp_audit.log`, sans jamais être comptabilisés comme prouvés.
+  * **Résultat exécuté (v0.3.0) :** `make test` : tous les tests passent. `make wp` (Frama-C 33.0, WP, `Typed+float`, Alt-Ergo 2.6.2 et Z3 4.8.12, délai 60 s) : **65 buts prouvés sur 66** ; le but restant (`assert_rte_is_nan_or_infinite_6`, garde de non-finitude) est en timeout et n'est pas comptabilisé comme prouvé. Journal : `wp_65_66.log`. Domaine de validité : ρ_b ∈ [1e-100 ; 1e100] kg/m³, |B| ≤ 1e100 T, Ω ∈ [0,1 ; 10] ; abstention hors domaine. Version archivée : [10.5281/zenodo.25797871](https://doi.org/10.5281/zenodo.25797871).
 
 ---
 
