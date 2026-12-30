@@ -93,7 +93,7 @@ make all        # chaîne complète + ENV.txt + SHA256SUMS.txt
 ~~~~bibtex
 @misc{kayad_2026_mhd_bh_chameleon,
   author = {Kayad, Mohamed Nour},
-  title  = {Non-St{\oe}chiom{\'e}trie Cosmologique Baryons / Trous Noirs, Limites d'{\'E}quilibre Magn{\'e}tohydrodynamiques et Gel par Point Exceptionnel sous Contrainte de R{\'e}alisabilit{\'e} Physique},
+  title  = {Non-St{\oe}chiom{\'e}trie Cosmologique Baryons / Trous Noirs, {\'E}quilibre MHD Satur{\'e} et Audit Cam{\'e}l{\'e}on (EP3 / SCCI-2026)},
   year   = {2026},
   month  = dec,
   doi    = {10.5281/zenodo.25768956},
