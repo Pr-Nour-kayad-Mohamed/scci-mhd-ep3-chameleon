@@ -7,7 +7,7 @@
  * 0.5 * (Omega^-2 + Omega^-3). Pas un encadrement strict sur [0.1, 10]. */
 /*@ requires 0.1 <= omega <= 10.0;
     assigns \nothing;
-    ensures \result > 0.0;
+    ensures 0.0 < \result <= 600.0;
 */
 double scci_conf_factor(double omega)
 {
@@ -17,6 +17,7 @@ double scci_conf_factor(double omega)
 
 /*@ assigns \nothing;
     ensures \result == 0 || \result == 1;
+    ensures \result == 1 ==> \is_finite(x);
 */
 static int scci_is_finite(double x)
 {
@@ -32,14 +33,17 @@ static int scci_is_finite(double x)
 */
 int scci_audit_mhd_chameleon_step(double rho_b, double b_field, double omega, double *out)
 {
-    double denom, v_a_sq;
+    double denom, v_a_sq, ratio, cf;
 
     *out = 0.0;
 
     if (!scci_is_finite(rho_b) || !scci_is_finite(b_field) || !scci_is_finite(omega)) {
         return SCCI_ABSTAIN_INPUT;
     }
-    if (!(rho_b > 0.0)) {
+    if (!(rho_b >= 1.0e-100 && rho_b <= 1.0e100)) {
+        return SCCI_ABSTAIN_INPUT;
+    }
+    if (!(b_field >= -1.0e100 && b_field <= 1.0e100)) {
         return SCCI_ABSTAIN_INPUT;
     }
     if (!(omega >= 0.1 && omega <= 10.0)) {
@@ -53,7 +57,11 @@ int scci_audit_mhd_chameleon_step(double rho_b, double b_field, double omega, do
     if (!(v_a_sq < SCCI_C_LIGHT_SQ)) {
         return SCCI_ABSTAIN_SUPER;
     }
-    *out = (v_a_sq / SCCI_C_LIGHT_SQ) * scci_conf_factor(omega);
+    ratio = v_a_sq / SCCI_C_LIGHT_SQ;
+    /*@ assert 0.0 <= ratio <= 1.0; */
+    cf = scci_conf_factor(omega);
+    /*@ assert 0.0 < cf <= 600.0; */
+    *out = ratio * cf;
     return SCCI_OK;
 }
 

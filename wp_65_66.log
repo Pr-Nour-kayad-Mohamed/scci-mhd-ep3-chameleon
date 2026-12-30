@@ -1,0 +1,24 @@
+nohup: ignoring input
+{ \
+  echo "=== AUDIT FRAMA-C / WP : $(date -u +"%Y-%m-%dT%H:%M:%SZ") ==="; \
+  frama-c -wp -wp-rte -wp-model "Typed+float" -wp-prover alt-ergo:2.6.2,z3:4.8.12 -wp-timeout 60 -wp-cache none \
+    -wp-fct scci_audit_mhd_chameleon_step,scci_audit_mhd_batch \
+    scci_mhd_chameleon_kernel.c; \
+} | tee framac_wp_audit.log
+=== AUDIT FRAMA-C / WP : 2026-12-30T14:51:20Z ===
+[kernel] Parsing scci_mhd_chameleon_kernel.c (with preprocessing)
+[kernel:parser:decimal-float] scci_mhd_chameleon_kernel.c:43: Warning: 
+  Floating-point constant 1.0e-100 is not represented exactly. Will use 0x1.bff2ee48e0530p-333.
+  (warn-once: no further messages from category 'parser:decimal-float' will be emitted)
+[wp] Running WP plugin...
+[wp] Warning: Skipped RTE guards: unaligned pointers (\aligned not supported)
+[wp] Warning: Skipped RTE guards: invalid function pointer calls (\valid_function not supported)
+[rte:annot] annotating function scci_audit_mhd_chameleon_step
+[rte:annot] annotating function scci_audit_mhd_batch
+[wp] 66 goals scheduled
+[wp] [Timeout] typed_scci_audit_mhd_chameleon_step_assert_rte_is_nan_or_infinite_6 (Qed 113ms) (Alt-Ergo)
+[wp] Proved goals:   65 / 66
+  Qed:              48 (29ms-21ms-168ms)
+  Alt-Ergo 2.6.2:   13 (127ms-1.8s-6.2s)
+  Z3 4.8.12:         4 (81ms-129ms-229ms)
+  Timeout:           1

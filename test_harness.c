@@ -32,6 +32,9 @@ int main(void)
     check(scci_audit_mhd_chameleon_step(-1e-20, 1e-6, 1.0, &out) == SCCI_ABSTAIN_INPUT, "rho negatif");
     check(scci_audit_mhd_chameleon_step(1e-20, 1e-6, 0.05, &out) == SCCI_ABSTAIN_INPUT, "omega < 0.1");
     check(scci_audit_mhd_chameleon_step(1e-20, 1e-6, 20.0, &out) == SCCI_ABSTAIN_INPUT, "omega > 10");
+    check(scci_audit_mhd_chameleon_step(1e-20, 1e101, 1.0, &out) == SCCI_ABSTAIN_INPUT, "B hors domaine (1e101)");
+    check(scci_audit_mhd_chameleon_step(1e101, 1e-6, 1.0, &out) == SCCI_ABSTAIN_INPUT, "rho hors domaine haut (1e101)");
+    check(scci_audit_mhd_chameleon_step(1e-101, 1e-6, 1.0, &out) == SCCI_ABSTAIN_INPUT, "rho hors domaine bas (1e-101)");
     check(out == 0.0, "sortie nulle apres abstention");
 
     /* Etat super-Alfvenien */
