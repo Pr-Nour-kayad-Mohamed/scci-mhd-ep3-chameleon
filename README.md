@@ -7,7 +7,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25768956.svg)](https://doi.org/10.5281/zenodo.25768956)
 
 * **Auteur :** Mohamed Nour Kayad
-* **Affiliation :** Recherche indépendante, République de Djibouti
+* **Affiliation :** Ministère de l'Éducation nationale et de la Formation professionnelle (MENFOP), République de Djibouti
 * **ORCID :** [0009-0002-1443-7599](https://orcid.org/0009-0002-1443-7599)
 * **Date :** Décembre 2026
 
