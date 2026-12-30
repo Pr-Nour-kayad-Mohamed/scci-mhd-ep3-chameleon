@@ -18,7 +18,7 @@
 Ce dépôt rassemble le manuscrit LaTeX unifié, les scripts numériques et le noyau C99 **annoté ACSL (vérification partielle sous Frama-C / WP)** dédiés à l'étude de la **non-stœchiométrie cosmologique** entre la densité baryonique ($\Omega_b$) et la densité totale des trous noirs ($\Omega_{\text{BH}}$, sans distinction d'origine) sous contrainte de **Réalisabilité Physique (PRA)**.
 
 L'architecture articule explicitement deux niveaux :
-1. **Résultats analytiques dérivés :** expression locale du couplage magnétique $\alpha_{\text{MHD}}(\beta_{\text{crit}})$ à partir de la contrainte de cisaillement de Maxwell, diagonalisation canonique d'une fonction de Lyapunov ($\dot{V} < 0$) et conditions spectrales de coalescence modale ($\text{EP2}$ / $\text{EP3}$) dans le plan $(\mathrm{Tr}(\mathbf{J}), \det(\mathbf{J}))$.
+1. **Résultats analytiques dérivés :** expression locale (forme explicite en cours de rédaction) du couplage magnétique $\alpha_{\text{MHD}}(\beta_{\text{crit}})$ à partir de la contrainte de cisaillement de Maxwell, diagonalisation canonique d'une fonction de Lyapunov ($\dot{V} < 0$) et conditions spectrales de coalescence modale ($\text{EP2}$ / $\text{EP3}$) dans le plan $(\mathrm{Tr}(\mathbf{J}), \det(\mathbf{J}))$.
 2. **Hypothèses de fermeture en champ moyen (*mean-field*) et extension conforme :** transposition du taux d'accrétion local vers le bilan cosmologique global ($\nu_{\text{coll}} \propto \rho_b \propto (1+z)^3$), couplage caméléon $`\tilde{g}_{\mu\nu} = \Omega^2(\Phi)g_{\mu\nu}`$ (EP3), diagnostic géométrique par courbure scalaire de Ricci de Fisher-Rao ($Z_R(t) < -3{,}5$) et garde-fou d'abstention déterministe.
 
 ---
@@ -53,7 +53,7 @@ L'architecture articule explicitement deux niveaux :
 Conformément aux règles de traçabilité du cadre **SCCI-2026**, ce dépôt distingue les résultats analytiques des postulats de fermeture et des approximations numériques :
 
 * **Résultats analytiques dérivés :**
-  * Expression locale de $\alpha_{\text{MHD}}(\beta_{\text{crit}})$ issue de la composante $T^{r\phi}_{\text{Max}}$ du tenseur de Maxwell.
+  * Expression locale de $\alpha_{\text{MHD}}(\beta_{\text{crit}})$ issue de la composante $T^{r\phi}_{\text{Max}}$ du tenseur de Maxwell (forme explicite à compléter dans le manuscrit).
   * Diagonalisation de $\dot{V}$ par le poids canonique $w_\beta = \frac{\kappa_{s\beta}}{k_B^2\kappa_{\beta s}}$ et conditions spectrales de coalescence $\text{EP2}$ / $\text{EP3}$.
 * **Hypothèses de fermeture en champ moyen (*mean-field*) :**
   * Identification de l'échelle dynamique d'effondrement au temps de Hubble $H(z)^{-1}$, absorption du facteur de remplissage volumique dans le paramètre libre $\epsilon_{\text{geom}}$, et interprétation de $\nu_{\text{coll}}$ comme taux effectif d'isotropisation cinétique lorsque le libre parcours moyen dépasse l'échelle du système ($\lambda_{\text{mfp}} > L$).
